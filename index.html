@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skoenix Global</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="sx"><path d="M0 104Q0 0 104 0H336L496 206H0Z"/><path d="M0 258H536L619 364 549 464H104Q0 464 0 360Z"/><path d="M0 620Q0 516 104 516H513L367 722H0Z"/><path d="M387 0H648L795 189 920 14 1051 184 927 360 1059 530 935 705 802 535 670 722H418L670 364Z"/></g>
+</defs></svg>
+
+<header class="top"><div class="wrap">
+<a class="brand" href="#home" aria-label="Skoenix Global home"><svg viewBox="0 0 1059 722" fill="#e63946" aria-hidden="true"><use href="#sx"/></svg>Skoenix Global</a>
+<button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M0 1h22M0 8h22M0 15h22"/></svg></button>
+<ul class="menu" id="menu">
+<li><a href="#services">Services</a></li>
+<li><a href="#industries">Industries</a></li>
+<li><a href="#work">Our work</a></li>
+<li><a href="#insights">Insights</a></li>
+<li><a href="#leadership">Leadership</a></li>
+<li><a href="#tools">Tools</a></li>
+<li><a href="#careers">Careers</a></li>
+<li><a class="btn" href="#contact">Contact us</a></li>
+</ul>
+</div></header>
+
+<main id="view" tabindex="-1">
+<section class="hero"><div class="wrap"><div><span class="kicker">Data, AI and advisory consultancy</span><h1>Decisions you can defend. Data you can trust.</h1></div></div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+<div class="cols">
+<div><a class="brand" href="#home" style="color:#fff;padding:0"><svg viewBox="0 0 1059 722" fill="#e63946" aria-hidden="true"><use href="#sx"/></svg>Skoenix Global</a>
+<p style="margin-top:16px;max-width:26em;color:#a9aeb7;font-size:15px">We build the data platforms, analytics and teams that let leaders decide faster, with evidence.</p></div>
+<div><h4>Services</h4><a href="#data-ai">Data &amp; AI</a><a href="#technology">Technology &amp; cloud</a><a href="#talent">Talent solutions</a><a href="#advisory">Business advisory</a></div>
+<div><h4>Firm</h4><a href="#leadership">Leadership</a><a href="#work">Our work</a><a href="#insights">Insights</a><a href="#careers">Careers</a></div>
+<div><h4>Tools</h4><a href="#maturity">Data maturity check</a><a href="#roi">ROI estimator</a><a href="#demo">Live demo dashboard</a><a href="#contact">Contact</a></div>
+</div>
+<div class="legal"><span>© <span id="yr"></span> Skoenix Global Ltd</span><span>Registered in England &amp; Wales · Company no. 16177349</span><span>Privacy notice and terms: in preparation</span></div>
+</div></footer>
+
+<button class="fab" id="fab" type="button" aria-label="Ask Skoenix"><svg viewBox="0 0 1059 722" fill="#e63946" aria-hidden="true"><use href="#sx"/></svg><span class="t">Ask Skoenix</span></button>
+<aside class="chat" id="chat" aria-label="Ask Skoenix assistant">
+<div class="chat-head"><svg viewBox="0 0 1059 722" fill="#e63946" aria-hidden="true"><use href="#sx"/></svg>Ask Skoenix<small id="status">Connecting…</small><button type="button" id="close" aria-label="Close chat">×</button></div>
+<div class="log" id="log" aria-live="polite"><div class="msg bot">Hello — I'm the Skoenix assistant. Ask about our services, see which fits your situation, or book a discovery call.</div></div>
+<form class="compose" id="compose"><input id="q" autocomplete="off" placeholder="Ask a question…" aria-label="Your message"><button class="btn" type="submit" style="min-height:48px;padding:0 18px">Send</button></form>
+</aside>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
