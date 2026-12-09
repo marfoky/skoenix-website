@@ -3,7 +3,7 @@ const SK = window.SK, $ = s => document.querySelector(s), view = $('#view');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const svc = id => SK.services.find(s => s.id === id);
 let db = null, me = null, sample = null;
-const EMAIL = 'skoenixconsultinguk@gmail.com';
+const EMAIL = 'hello@skoenix.com';
 const STATIC = !(window.claude && window.claude.use);
 if(STATIC) document.documentElement.classList.add('static');
 
@@ -137,7 +137,7 @@ contact: () => phead(null,'Let’s talk about the decision you want to make.','T
   <div class="tool">${formHTML('contact')}</div>
   <div><div class="ai-only"><h3 style="margin-bottom:14px">Prefer to talk it through first?</h3><p class="mute" style="margin-bottom:20px">Our assistant can answer questions about our services and arrange a call for you.</p><button class="btn line" type="button" data-chat="I'd like to book a discovery call"><span>Ask Skoenix</span></button>
   <hr class="rule" style="margin:36px 0"></div>
-  <p style="margin-bottom:10px"><b>Email</b><br><a href="mailto:skoenixconsultinguk@gmail.com">skoenixconsultinguk@gmail.com</a></p><p style="font-size:15px" class="mute">Skoenix Global Ltd<br>Registered in England &amp; Wales · Company no. 16177349</p></div>
+  <p style="margin-bottom:10px"><b>Email</b><br><a href="mailto:hello@skoenix.com">hello@skoenix.com</a></p><p style="font-size:15px" class="mute">Skoenix Global Ltd<br>Registered in England &amp; Wales · Company no. 16177349</p></div>
  </div></section>`,
 
 tools: () => phead(null,'Free tools','See where you stand and what you could gain — built by our consultants, free to use.','Tools') +
