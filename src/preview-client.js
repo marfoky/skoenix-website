@@ -1,0 +1,20 @@
+{
+const D=window.SK_PREVIEW,F=window.SK_FACTS,main=document.getElementById('main'),key=u=>u.replace(/^\/|\/$/g,'').replace(/\//g,'-')||'home',K=Object.fromEntries(Object.keys(D).map(u=>[key(u),u]));
+const show=(u,a)=>{const p=D[u]||D['/'];SKSite.shut();main.innerHTML=p.b;document.title=u==='/'?'Skoenix Global':p.t+' | Skoenix Global';document.querySelectorAll('#menu a').forEach(x=>x.getAttribute('href')===p.n?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));SKSite.init();const e=a&&document.getElementById(a);e?e.scrollIntoView():scrollTo(0,0)};
+const from=()=>{const h=location.hash.slice(1);if(h==='main')return;show(K[h]||SKSite.old(h)||'/')};
+let skip=false;const go=href=>{const [u,a]=href.split('#'),[p,q]=u.split('?');window.SK_ABOUT=q?new URLSearchParams(q).get('about'):null;if(!D[p])return;const k=key(p);if(location.hash.slice(1)!==k){skip=true;location.hash=k}show(p,a)};
+document.addEventListener('click',e=>{const l=e.target.closest('a[href^="/"]');if(l&&!e.metaKey&&!e.ctrlKey){e.preventDefault();go(l.getAttribute('href'))}});
+addEventListener('hashchange',()=>{if(skip){skip=false;return}from()});from();
+
+/* Assistant: runs only inside Claude */
+(async()=>{if(!window.claude?.use)return;let ask;try{ask=await claude.use('sample')}catch(_){}if(!ask)return;
+ const btn=document.createElement('button');btn.className='btn chatbtn';btn.type='button';btn.textContent='Ask a question';document.body.append(btn);
+ const box=document.createElement('aside');box.className='chat';box.hidden=true;box.setAttribute('aria-label','Skoenix assistant');box.innerHTML='<header>Ask Skoenix<button type="button">Close</button></header><div class="log" aria-live="polite"><p>Tell me what is slowing you down and I will point you to the right place.</p></div><form><input id="chat-q" aria-label="Your question" placeholder="Type your question" autocomplete="off"><button type="submit">Ask</button></form>';document.body.append(box);
+ const log=box.querySelector('.log'),q=box.querySelector('input');let H=[],busy=false;btn.onclick=()=>{box.hidden=false;btn.hidden=true;q.focus()};box.querySelector('header button').onclick=()=>{box.hidden=true;btn.hidden=false;btn.focus()};
+ const add=(t,c)=>{const p=document.createElement('p');if(c)p.className=c;p.textContent=t;log.append(p);log.scrollTop=1e9;return p};
+ const sys='You are the website assistant for Skoenix Global Ltd, a UK data, AI and advisory consultancy (company no. 16177349). British English, plain text, 2 to 4 short sentences.\nSERVICES\n'+F.s.join('\n')+'\nTEAM\n'+F.t.join('\n')+'\nARTICLES\n'+F.a.join('\n')+'\nTOOLS: /tools/data-maturity/, /tools/reporting-cost/, /tools/dashboard/, /tools/role-brief/. CONTACT: /contact/ or hello@skoenix.com; the first call is free and takes 30 minutes.\nRULES: Never invent prices, clients, guarantees or results. The example projects are illustrative, not client results. No legal or financial advice. Use open_page when a page would help. You cannot book calls: send people to the contact page. Stay on topics related to Skoenix.';
+ const tools=[{name:'open_page',description:'Open a page of the Skoenix site for the visitor.',inputSchema:{type:'object',properties:{page:{type:'string',description:'One of: '+Object.keys(D).join(' ')}},required:['page']},execute:async({page})=>{if(!D[page])return{error:'No such page'};go(page);return{opened:page}}}];
+ box.querySelector('form').onsubmit=async e=>{e.preventDefault();const t=q.value.trim();if(!t||busy)return;busy=true;q.value='';add(t,'me');H.push({role:'user',content:t});const o=add('Thinking…');
+  try{const r=await ask([{role:'user',content:sys+'\n\n(Conversation begins.)'},{role:'assistant',content:'Understood.'},...H.slice(-16)],{cache:false,modelTier:'quick',tools,onText:({text})=>{o.textContent=text;log.scrollTop=1e9}});o.textContent=r.text||o.textContent;H.push({role:'assistant',content:o.textContent})}
+  catch(x){H.pop();o.textContent=x?.code==='rate_limited'?'That is a lot of questions at once. Try again in a minute.':'I could not answer that. Email hello@skoenix.com instead.'}busy=false}})();
+}

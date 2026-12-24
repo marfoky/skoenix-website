@@ -1,11 +1,7 @@
 # Skoenix Global website
 
-Static site for Skoenix Global Ltd (company no. 16177349), served with GitHub Pages.
+The live site at https://skoenix.com, served by GitHub Pages.
 
-- `content.js` — all page text: services, industries, case studies, articles, team
-- `app.js` — page routing, interactive tools (data maturity check, ROI estimator, demo dashboard), charts and animations
-- `styles.css` — design system
-
-Edit text in `content.js` and push to `main`; GitHub Pages redeploys automatically.
-
-Case studies are illustrative until confirmed with clients.
+- Edit the words in `src/content.js` and `src/extra.js`, the look in `src/style.css` and the page layouts in `src/build.js`.
+- Rebuild with `node src/build.js build`, then copy the contents of `build/` over the site files in this folder. Never build straight into this folder, because the build empties its output folder first.
+- Pages are plain HTML. There are no cookies, no analytics and no outside scripts.
